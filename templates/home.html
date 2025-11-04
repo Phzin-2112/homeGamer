@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Home Gamer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Orbitron', sans-serif;
+      color: #00ffff;
+      background: linear-gradient(135deg, #0d0d0d, #1a0033, #000033);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .dashboard .card {
+      width: 500px;
+      background: rgba(20, 20, 30, 0.85);
+      border: 2px solid #00ffff55;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3), 0 0 10px rgba(255, 0, 255, 0.3);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      text-shadow: 0 0 8px #00ffff, 0 0 20px #ff00ff;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      color: #00ffff;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #ffffffcc;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+
+      .btn {
+        background: linear-gradient(to bottom, #4facfe, #00f2fe);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.6) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-25deg);
+      }
+
+      .btn:hover::after {
+        animation: reflexo 0.75s ease-in-out;
+      }
+
+      @keyframes reflexo {
+        from {
+          left: -75%;
+        }
+        to {
+          left: 125%;
+        }
+      }
+
+    .alert {
+      background: rgba(255, 0, 0, 0.1);
+      color: #ff8080;
+      border: 1px solid #ff0000;
+      font-size: 0.9rem;
+      border-radius: 8px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container dashboard text-center">
+    <div class="card shadow p-4 mt-5">
+      <h1>Bem-vindo</h1>
+      <p>Olá, <strong>{{ username }}</strong></p>
+      <p>Você está autenticado(a)</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show mt-3" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <a class="btn btn-danger mt-4 w-50 mx-auto" href="{{ url_for('logout') }}">Sair</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
